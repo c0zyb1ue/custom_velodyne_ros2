@@ -1,0 +1,16 @@
+velodyne_driver_node:
+  ros__parameters:
+    device_ip: ""
+    frame_id: "velodyne"
+    rpm: 600.0
+    port: 2368
+    model: "VLP32C"
+
+velodyne_convert_node:
+  ros__parameters:
+    calibration: ""
+    frame_id: "velodyne"
+
+velodyne_laserscan_node:
+  ros__parameters:
+    frame_id: "velodyne"

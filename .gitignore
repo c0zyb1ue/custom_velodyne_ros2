@@ -1,0 +1,11 @@
+# ROS2 build artifacts (if accidentally cloned at wrong level)
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/

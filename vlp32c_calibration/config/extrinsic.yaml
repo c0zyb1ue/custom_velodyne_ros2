@@ -1,0 +1,5 @@
+parent_frame: "map"
+child_frame: "velodyne"
+xyz: [0.0, 0.0, 0.0]
+rpy: [0.0, 0.0, 0.0]
+
