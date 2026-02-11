@@ -3,7 +3,7 @@
 
 This repository provides ROS2 (Humble) workspace setup for **Velodyne VLP-32C LiDAR** with:
 
-- Official `ros-drivers/velodyne` as a Git submodule
+- Official `velodyne driver` as a Git submodule
 - Custom bringup package
 - Custom extrinsic calibration package(Not Complted)
 
@@ -20,7 +20,7 @@ This repository is designed to be cloned **inside a ROS2 workspace `src/` direct
 Final structure should look like this:
 
 ```
-~/Projects/ros2_ws/
+~/<Project_Name>/ros2_ws/
 ├── src/
 │   ├── custom_velodyne_ros2/
 │   │   ├── velodyne/              (git submodule)
@@ -50,8 +50,8 @@ This repository does **NOT** include:
 ## 1. Create Workspace
 
 ```bash
-mkdir -p ~/Projects/ros2_ws/src
-cd ~/Projects/ros2_ws/src
+mkdir -p ~/<Project_Name>/ros2_ws/src
+cd ~/<Project_Name>/ros2_ws/src
 ```
 
 
@@ -59,7 +59,7 @@ cd ~/Projects/ros2_ws/src
 ## 2. Clone Repository
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+git clone https://github.com/c0zyb1ue/custom_velodyne_ros2.git
 cd custom_velodyne_ros2
 ```
 
@@ -76,7 +76,7 @@ git submodule update --init --recursive
 ## 4. Install Dependencies
 
 ```bash
-cd ~/Projects/ros2_ws
+cd ~/<Project_Name>/ros2_ws
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 ```
@@ -87,14 +87,56 @@ rosdep install --from-paths src --ignore-src -r -y
 
 ```bash
 colcon build --symlink-install
+source /opt/ros/humble/setup.bash
 source install/setup.bash
+```
+```bash
+# If build fails, remove log and rebuild:
+rm -rf build install log
+colcon build --symlink-install
+```
+
+## 6. Run Velodyne Bringup pkg
+```bash
+ros2 launch vlp32c_bringup vlp32c.launch.py
+```
+
+This automatically:
+
+- Starts velodyne_driver_node
+- Starts velodyne_transform_node
+- Loads VLP32C intrinsic calibration
+- Publishes extrinsic TF (map → velodyne)
+
+If successful, these topics should appear:
+
+```bash
+ros2 topic list | grep velodyne
+```
+
+Expected:
+
+```
+/velodyne_packets
+/velodyne_points
 ```
 
 
-
+# New terminal Setup for rviz2
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ros2_custom_pkgs/ros2_ws/install/setup.bash
+rviz2
+```
 ---
 
-# Extrinsic Calibration
+
+
+
+
+
+
+# Extrinsic Calibration (Default)
 
 
 
