@@ -1,3 +1,6 @@
 [submodule "velodyne"]
 	path = velodyne
 	url = https://github.com/ros-drivers/velodyne.git
+[submodule "third_party/ros2_calib"]
+	path = third_party/ros2_calib
+	url = https://github.com/ika-rwth-aachen/ros2_calib.git
